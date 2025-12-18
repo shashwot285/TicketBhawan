@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "819405089376",
+    "project_id": "ticketbhawan",
+    "storage_bucket": "ticketbhawan.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:819405089376:android:69589759747ce44af63105",
+        "android_client_info": {
+          "package_name": "com.example.ticketbhawan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABt9_F2nY-iEEFyG0qxFH7krp4kNTBDsE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
