@@ -2,7 +2,7 @@ package com.example.ticketbhawan
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.*
@@ -15,10 +15,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -27,7 +28,7 @@ import com.example.ticketbhawan.ui.theme.TicketBhawanTheme
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.delay
 
-class SplashActivity : ComponentActivity() {
+class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -45,15 +46,11 @@ class SplashActivity : ComponentActivity() {
     private fun checkAuthenticationStatus() {
         val auth = FirebaseAuth.getInstance()
         val currentUser = auth.currentUser
-
-        // Check if user is logged in
         if (currentUser != null) {
-            // User is logged in, navigate to MainActivity
-            val intent = Intent(this, MainActivity::class.java)
+            val intent = Intent(this, DashBoardActivity::class.java)
             startActivity(intent)
             finish()
         } else {
-            // User is not logged in, navigate to LoginActivity
             val intent = Intent(this, LoginActivity::class.java)
             startActivity(intent)
             finish()
@@ -67,38 +64,26 @@ fun SplashScreen(onSplashFinished: () -> Unit) {
 
     val alphaAnim = animateFloatAsState(
         targetValue = if (startAnimation) 1f else 0f,
-        animationSpec = tween(
-            durationMillis = 1500,
-            easing = FastOutSlowInEasing
-        ), label = "alpha"
+        animationSpec = tween(durationMillis = 1500, easing = FastOutSlowInEasing),
+        label = "alpha"
     )
 
     val scaleAnim = animateFloatAsState(
         targetValue = if (startAnimation) 1f else 0.5f,
-        animationSpec = tween(
-            durationMillis = 1500,
-            easing = FastOutSlowInEasing
-        ), label = "scale"
+        animationSpec = tween(durationMillis = 1500, easing = FastOutSlowInEasing),
+        label = "scale"
     )
 
     LaunchedEffect(key1 = true) {
         startAnimation = true
-        delay(5000)
+        delay(3000)
         onSplashFinished()
     }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        Color(0xFF1a1a2e),
-                        Color(0xFF16213e),
-                        Color(0xFF0f3460)
-                    )
-                )
-            ),
+            .background(Color(0xFFF0EAD8)),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -108,7 +93,6 @@ fun SplashScreen(onSplashFinished: () -> Unit) {
                 .alpha(alphaAnim.value)
                 .scale(scaleAnim.value)
         ) {
-            // Splash Image
             Image(
                 painter = painterResource(id = R.drawable.splashpic),
                 contentDescription = "Ticket Bhawan Logo",
@@ -117,40 +101,40 @@ fun SplashScreen(onSplashFinished: () -> Unit) {
                     .padding(bottom = 24.dp),
                 contentScale = ContentScale.Fit
             )
-
-            // App Name
             Text(
                 text = "TICKET",
                 fontSize = 48.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                fontFamily = FontFamily.Serif,
+                color = Color(0xFF2A1F0A),
                 letterSpacing = 4.sp
             )
-
             Text(
                 text = "BHAWAN",
                 fontSize = 48.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFFe94560),
+                fontFamily = FontFamily.Serif,
+                color = Color(0xFF8B6914),
                 letterSpacing = 4.sp,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
-
-            // Tagline
             Text(
                 text = "Your Gateway to Entertainment",
                 fontSize = 16.sp,
-                color = Color(0xFFa8dadc),
+                color = Color(0xFF2A1F0A).copy(alpha = 0.5f),
                 fontWeight = FontWeight.Light,
+                fontFamily = FontFamily.Serif,
+                fontStyle = FontStyle.Italic,
                 letterSpacing = 1.sp
             )
         }
 
-        // Loading indicator at bottom
         Text(
             text = "Loading...",
             fontSize = 14.sp,
-            color = Color.White.copy(alpha = 0.7f),
+            fontFamily = FontFamily.Serif,
+            fontStyle = FontStyle.Italic,
+            color = Color(0xFF2A1F0A).copy(alpha = 0.4f),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 48.dp)
