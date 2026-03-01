@@ -291,28 +291,28 @@ fun LoginBody() {
 
                     isLoading = true
                     auth.signInWithEmailAndPassword(email, password)
-                        .addOnCompleteListener { task ->
+                        .addOnCompleteListener(activity) { task ->
                             isLoading = false
                             if (task.isSuccessful) {
-                                Toast.makeText(
-                                    context,
-                                    "Login successful",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                                val sharedPreferences = context.getSharedPreferences("User", Context.MODE_PRIVATE)
-                                sharedPreferences.edit().putString("email", email).apply()
-                                val intent = Intent(context, MainActivity::class.java)
+
+                                Toast.makeText(context, "Login successful", Toast.LENGTH_SHORT).show()
+
+                                val intent = Intent(activity, DashBoardActivity::class.java)
+                                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                                 intent.putExtra("email", email)
-                                context.startActivity(intent)
+
+                                activity.startActivity(intent)
                                 activity.finish()
+
                             } else {
                                 Toast.makeText(
                                     context,
-                                    "Login failed: ${task.exception?.message}",
+                                    task.exception?.message ?: "Login failed",
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }
                         }
+
                 },
                 modifier = Modifier
                     .fillMaxWidth()
