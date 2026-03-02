@@ -12,3 +12,4 @@ class MainActivity : ComponentActivity() {
         finish()
     }
 }
+//test
