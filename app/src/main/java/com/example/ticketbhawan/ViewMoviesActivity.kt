@@ -276,7 +276,7 @@ fun MovieCard(movie: Movie, onBookClick: () -> Unit) {
         }
     }
 }
-
+//test
 @Composable
 fun BookingDialog(movie: Movie, onDismiss: () -> Unit, onConfirm: (Int) -> Unit) {
     var numberOfTickets by remember { mutableIntStateOf(1) }
