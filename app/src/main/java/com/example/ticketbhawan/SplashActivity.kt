@@ -142,7 +142,7 @@ fun SplashScreen(onSplashFinished: () -> Unit) {
         )
     }
 }
-
+//test
 @Preview(showBackground = true)
 @Composable
 fun SplashScreenPreview() {
