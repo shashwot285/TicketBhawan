@@ -8,3 +8,4 @@ interface MovieRepo {
     suspend fun getMoviesByGenre(genre: String): Result<List<Movie>>
     suspend fun searchMovies(query: String): Result<List<Movie>>
 }
+//test
