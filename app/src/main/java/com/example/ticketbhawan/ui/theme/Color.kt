@@ -2,10 +2,13 @@ package com.example.ticketbhawan.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
-
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+// Sand & Stone — Theme N
+val Parchment       = Color(0xFFF0EAD8)
+val ParchmentLight  = Color(0xFFF8F3E6)
+val ParchmentDark   = Color(0xFFE8DFC8)
+val InkDark         = Color(0xFF2A1F0A)
+val InkMid          = Color(0xFF5C4A1E)
+val GoldAccent      = Color(0xFF8B6914)
+val InkFaint        = Color(0x402A1F0A)
+val InkMuted        = Color(0x802A1F0A)
+val CardWhite       = Color(0xFFFFFFFF)

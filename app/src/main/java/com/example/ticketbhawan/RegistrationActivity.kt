@@ -26,6 +26,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -70,12 +72,14 @@ fun RegistrationBody() {
     val activity = context as Activity
     val scrollState = rememberScrollState()
 
-    Scaffold { padding ->
+    Scaffold(
+        containerColor = Color(0xFFF0EAD8)
+    ) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .background(MaterialTheme.colorScheme.background)
+                .background(Color(0xFFF0EAD8))
                 .verticalScroll(scrollState)
         ) {
 
@@ -87,7 +91,8 @@ fun RegistrationBody() {
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.primary,
                     fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily.Serif
                 ),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -99,7 +104,9 @@ fun RegistrationBody() {
                     .padding(vertical = 20.dp, horizontal = 15.dp),
                 style = TextStyle(
                     textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.onBackground.copy(0.6f)
+                    color = MaterialTheme.colorScheme.onBackground.copy(0.6f),
+                    fontFamily = FontFamily.Serif,
+                    fontStyle = FontStyle.Italic
                 )
             )
 
@@ -135,7 +142,8 @@ fun RegistrationBody() {
                 Text(
                     "OR",
                     modifier = Modifier.padding(horizontal = 20.dp),
-                    color = MaterialTheme.colorScheme.onBackground
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontFamily = FontFamily.Serif
                 )
                 HorizontalDivider(modifier = Modifier.weight(1f))
             }
@@ -143,8 +151,14 @@ fun RegistrationBody() {
             OutlinedTextField(
                 value = fullName,
                 onValueChange = { fullName = it },
-                shape = RoundedCornerShape(15.dp),
-                placeholder = { Text("Full Name") },
+                shape = RoundedCornerShape(4.dp),
+                placeholder = {
+                    Text(
+                        "Full Name",
+                        fontFamily = FontFamily.Serif,
+                        fontStyle = FontStyle.Italic
+                    )
+                },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -161,8 +175,14 @@ fun RegistrationBody() {
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
-                shape = RoundedCornerShape(15.dp),
-                placeholder = { Text("abc@gmail.com") },
+                shape = RoundedCornerShape(4.dp),
+                placeholder = {
+                    Text(
+                        "abc@gmail.com",
+                        fontFamily = FontFamily.Serif,
+                        fontStyle = FontStyle.Italic
+                    )
+                },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -192,8 +212,14 @@ fun RegistrationBody() {
                 },
                 visualTransformation = if (passwordVisibility) VisualTransformation.None
                 else PasswordVisualTransformation(),
-                shape = RoundedCornerShape(15.dp),
-                placeholder = { Text("Password") },
+                shape = RoundedCornerShape(4.dp),
+                placeholder = {
+                    Text(
+                        "Password",
+                        fontFamily = FontFamily.Serif,
+                        fontStyle = FontStyle.Italic
+                    )
+                },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -223,8 +249,14 @@ fun RegistrationBody() {
                 },
                 visualTransformation = if (confirmPasswordVisibility) VisualTransformation.None
                 else PasswordVisualTransformation(),
-                shape = RoundedCornerShape(15.dp),
-                placeholder = { Text("Confirm Password") },
+                shape = RoundedCornerShape(4.dp),
+                placeholder = {
+                    Text(
+                        "Confirm Password",
+                        fontFamily = FontFamily.Serif,
+                        fontStyle = FontStyle.Italic
+                    )
+                },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -308,13 +340,13 @@ fun RegistrationBody() {
                 },
                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 10.dp),
                 modifier = Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 15.dp),
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(4.dp),
                 enabled = !isLoading
             ) {
                 if (isLoading) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
                 } else {
-                    Text("Sign Up")
+                    Text("Sign Up", fontFamily = FontFamily.Serif)
                 }
             }
 
@@ -333,7 +365,10 @@ fun RegistrationBody() {
                         context.startActivity(intent)
                         activity.finish()
                     },
-                style = TextStyle(textAlign = TextAlign.Center)
+                style = TextStyle(
+                    textAlign = TextAlign.Center,
+                    fontFamily = FontFamily.Serif
+                )
             )
 
             Spacer(modifier = Modifier.height(30.dp))

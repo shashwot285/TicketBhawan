@@ -7,9 +7,7 @@ plugins {
 
 android {
     namespace = "com.example.ticketbhawan"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.ticketbhawan"
@@ -43,11 +41,8 @@ android {
 }
 
 dependencies {
+    // Android Core
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.material)
-    implementation(libs.androidx.activity)
-    implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
@@ -55,9 +50,24 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.firebase.analytics)
-    implementation(libs.firebase.auth)
-    implementation(libs.firebase.database)
+
+    // ✅ ADDED: Material Components for XML themes
+    implementation(libs.material)
+
+    // ✅ Firebase BOM - This manages ALL Firebase versions automatically
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+
+    // ✅ Firebase dependencies (NO version numbers - BOM controls them)
+    implementation("com.google.firebase:firebase-analytics-ktx")
+    implementation("com.google.firebase:firebase-auth-ktx")
+    implementation("com.google.firebase:firebase-database-ktx")
+    implementation("com.google.firebase:firebase-firestore-ktx")
+
+    // Image loading and JSON
+    implementation("io.coil-kt:coil-compose:2.5.0")
+    implementation("com.google.code.gson:gson:2.10.1")
+
+    // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -65,4 +75,8 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+    // Add this line for the extended icons (LocalActivity, Schedule, etc.)
+    implementation("androidx.compose.material:material-icons-extended:1.7.0")
+// Ensure you have these for your existing code
+    implementation("io.coil-kt:coil-compose:2.4.0")
 }

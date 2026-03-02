@@ -19,6 +19,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -83,27 +85,46 @@ fun MyBookingsScreen() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("My Bookings", color = Color.White) },
+                title = {
+                    Text(
+                        "My Bookings",
+                        fontFamily = FontFamily.Serif,
+                        color = Color(0xFFF0EAD8)
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = { (context as? ComponentActivity)?.finish() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = Color(0xFFF0EAD8))
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color(0xFF1a1a2e))
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color(0xFF2A1F0A))
             )
-        }
+        },
+        containerColor = Color(0xFFF0EAD8)
     ) { padding ->
         if (isLoading) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Color(0xFFe94560))
+                CircularProgressIndicator(color = Color(0xFF8B6914))
             }
         } else if (bookings.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("🎫", fontSize = 60.sp)
                     Spacer(Modifier.height(16.dp))
-                    Text("No bookings yet", fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                    Text("Book a movie to see it here!", fontSize = 14.sp, color = Color.Gray)
+                    Text(
+                        "No bookings yet",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FontFamily.Serif,
+                        color = Color(0xFF2A1F0A)
+                    )
+                    Text(
+                        "Book a movie to see it here!",
+                        fontSize = 14.sp,
+                        fontFamily = FontFamily.Serif,
+                        fontStyle = FontStyle.Italic,
+                        color = Color(0xFF2A1F0A).copy(alpha = 0.5f)
+                    )
                 }
             }
         } else {
@@ -155,37 +176,70 @@ fun BookingCard(booking: Ticket, onCancelClick: () -> Unit) {
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        shape = RoundedCornerShape(4.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFF8F3E6))
     ) {
         Row(modifier = Modifier.padding(12.dp)) {
             AsyncImage(
                 model = booking.moviePoster.ifEmpty { "https://via.placeholder.com/100x150?text=Movie" },
                 contentDescription = booking.movieTitle,
-                modifier = Modifier.width(80.dp).height(120.dp).clip(RoundedCornerShape(8.dp)),
+                modifier = Modifier.width(80.dp).height(120.dp).clip(RoundedCornerShape(4.dp)),
                 contentScale = ContentScale.Crop
             )
 
             Spacer(Modifier.width(12.dp))
 
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = booking.movieTitle, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2)
+                Text(
+                    text = booking.movieTitle,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily.Serif,
+                    color = Color(0xFF2A1F0A),
+                    maxLines = 2
+                )
                 Spacer(Modifier.height(4.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(imageVector = Icons.Default.ConfirmationNumber, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.Gray)
+                    Icon(
+                        imageVector = Icons.Default.ConfirmationNumber,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                        tint = Color(0xFF2A1F0A).copy(alpha = 0.5f)
+                    )
                     Spacer(Modifier.width(4.dp))
-                    Text(text = "${booking.numberOfTickets} ticket(s)", fontSize = 14.sp, color = Color.Gray)
+                    Text(
+                        text = "${booking.numberOfTickets} ticket(s)",
+                        fontSize = 14.sp,
+                        fontFamily = FontFamily.Serif,
+                        color = Color(0xFF2A1F0A).copy(alpha = 0.6f)
+                    )
                 }
                 Spacer(Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(imageVector = Icons.Default.AccessTime, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.Gray)
+                    Icon(
+                        imageVector = Icons.Default.AccessTime,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                        tint = Color(0xFF2A1F0A).copy(alpha = 0.5f)
+                    )
                     Spacer(Modifier.width(4.dp))
-                    Text(text = booking.showTime, fontSize = 14.sp, color = Color.Gray)
+                    Text(
+                        text = booking.showTime,
+                        fontSize = 14.sp,
+                        fontFamily = FontFamily.Serif,
+                        color = Color(0xFF2A1F0A).copy(alpha = 0.6f)
+                    )
                 }
                 Spacer(Modifier.height(4.dp))
-                Text(text = bookingDateStr, fontSize = 12.sp, color = Color.Gray)
+                Text(
+                    text = bookingDateStr,
+                    fontSize = 12.sp,
+                    fontFamily = FontFamily.Serif,
+                    fontStyle = FontStyle.Italic,
+                    color = Color(0xFF2A1F0A).copy(alpha = 0.45f)
+                )
                 Spacer(Modifier.height(8.dp))
 
                 Row(
@@ -193,12 +247,18 @@ fun BookingCard(booking: Ticket, onCancelClick: () -> Unit) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(text = "Rs. ${booking.totalPrice}", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFFe94560))
+                    Text(
+                        text = "Rs. ${booking.totalPrice}",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FontFamily.Serif,
+                        color = Color(0xFF8B6914)
+                    )
                     TextButton(
                         onClick = onCancelClick,
-                        colors = ButtonDefaults.textButtonColors(contentColor = Color.Red)
+                        colors = ButtonDefaults.textButtonColors(contentColor = Color(0xFF8B1A1A))
                     ) {
-                        Text("Cancel", fontSize = 12.sp)
+                        Text("Cancel", fontSize = 12.sp, fontFamily = FontFamily.Serif)
                     }
                 }
             }

@@ -26,6 +26,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -63,14 +65,7 @@ fun LoginBody() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
-                        MaterialTheme.colorScheme.background
-                    )
-                )
-            )
+            .background(Color(0xFFF0EAD8))
     ) {
         Column(
             modifier = Modifier
@@ -89,7 +84,8 @@ fun LoginBody() {
                     style = TextStyle(
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 32.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FontFamily.Serif
                     )
                 )
                 Spacer(modifier = Modifier.height(8.dp))
@@ -97,7 +93,9 @@ fun LoginBody() {
                     "Sign in to continue your movie journey",
                     style = TextStyle(
                         color = MaterialTheme.colorScheme.onBackground.copy(0.7f),
-                        fontSize = 14.sp
+                        fontSize = 14.sp,
+                        fontFamily = FontFamily.Serif,
+                        fontStyle = FontStyle.Italic
                     )
                 )
             }
@@ -157,7 +155,9 @@ fun LoginBody() {
                     "or continue with email",
                     modifier = Modifier.padding(horizontal = 16.dp),
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
-                    fontSize = 12.sp
+                    fontSize = 12.sp,
+                    fontFamily = FontFamily.Serif,
+                    fontStyle = FontStyle.Italic
                 )
                 HorizontalDivider(
                     modifier = Modifier.weight(1f),
@@ -174,6 +174,7 @@ fun LoginBody() {
                     style = TextStyle(
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
+                        fontFamily = FontFamily.Serif,
                         color = MaterialTheme.colorScheme.onBackground
                     ),
                     modifier = Modifier.padding(bottom = 8.dp)
@@ -181,8 +182,15 @@ fun LoginBody() {
                 OutlinedTextField(
                     value = email,
                     onValueChange = { email = it },
-                    shape = RoundedCornerShape(12.dp),
-                    placeholder = { Text("Enter your email", fontSize = 14.sp) },
+                    shape = RoundedCornerShape(4.dp),
+                    placeholder = {
+                        Text(
+                            "Enter your email",
+                            fontSize = 14.sp,
+                            fontFamily = FontFamily.Serif,
+                            fontStyle = FontStyle.Italic
+                        )
+                    },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -204,6 +212,7 @@ fun LoginBody() {
                     style = TextStyle(
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
+                        fontFamily = FontFamily.Serif,
                         color = MaterialTheme.colorScheme.onBackground
                     ),
                     modifier = Modifier.padding(bottom = 8.dp)
@@ -222,8 +231,15 @@ fun LoginBody() {
                         }
                     },
                     visualTransformation = if (visibility) VisualTransformation.None else PasswordVisualTransformation(),
-                    shape = RoundedCornerShape(12.dp),
-                    placeholder = { Text("Enter your password", fontSize = 14.sp) },
+                    shape = RoundedCornerShape(4.dp),
+                    placeholder = {
+                        Text(
+                            "Enter your password",
+                            fontSize = 14.sp,
+                            fontFamily = FontFamily.Serif,
+                            fontStyle = FontStyle.Italic
+                        )
+                    },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -242,6 +258,8 @@ fun LoginBody() {
                 style = TextStyle(
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Medium,
+                    fontFamily = FontFamily.Serif,
+                    fontStyle = FontStyle.Italic,
                     fontSize = 14.sp
                 ),
                 modifier = Modifier
@@ -317,7 +335,7 @@ fun LoginBody() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(4.dp),
                 enabled = !isLoading,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary
@@ -333,7 +351,8 @@ fun LoginBody() {
                     Text(
                         "Sign In",
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
+                        fontFamily = FontFamily.Serif
                     )
                 }
             }
@@ -349,7 +368,8 @@ fun LoginBody() {
                     "Don't have an account? ",
                     style = TextStyle(
                         color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
-                        fontSize = 14.sp
+                        fontSize = 14.sp,
+                        fontFamily = FontFamily.Serif
                     )
                 )
                 Text(
@@ -357,7 +377,8 @@ fun LoginBody() {
                     style = TextStyle(
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FontFamily.Serif
                     ),
                     modifier = Modifier.clickable(enabled = !isLoading) {
                         val intent = Intent(context, RegistrationActivity::class.java)
@@ -382,7 +403,7 @@ fun SocialMediaCard(
         modifier = modifier,
         onClick = onClick,
         enabled = enabled,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(4.dp),
         border = CardDefaults.outlinedCardBorder().copy(
             brush = Brush.linearGradient(
                 colors = listOf(
@@ -409,7 +430,8 @@ fun SocialMediaCard(
             Text(
                 label,
                 fontSize = 14.sp,
-                fontWeight = FontWeight.Medium
+                fontWeight = FontWeight.Medium,
+                fontFamily = FontFamily.Serif
             )
         }
     }

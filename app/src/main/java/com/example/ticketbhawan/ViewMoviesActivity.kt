@@ -18,6 +18,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -78,27 +80,45 @@ fun ViewMoviesScreen() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Browse Movies", color = Color.White) },
+                title = {
+                    Text(
+                        "Browse Movies",
+                        fontFamily = FontFamily.Serif,
+                        color = Color(0xFFF0EAD8)
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = { (context as? ComponentActivity)?.finish() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = Color(0xFFF0EAD8))
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color(0xFF1a1a2e))
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color(0xFF2A1F0A))
             )
         }
     ) { padding ->
         if (isLoading) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Color(0xFFe94560))
+                CircularProgressIndicator(color = Color(0xFF8B6914))
             }
         } else if (movies.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("🎬", fontSize = 60.sp)
                     Spacer(Modifier.height(16.dp))
-                    Text("No movies available", fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                    Text("Check back later!", fontSize = 14.sp, color = Color.Gray)
+                    Text(
+                        "No movies available",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FontFamily.Serif,
+                        color = Color(0xFF2A1F0A)
+                    )
+                    Text(
+                        "Check back later!",
+                        fontSize = 14.sp,
+                        fontFamily = FontFamily.Serif,
+                        fontStyle = FontStyle.Italic,
+                        color = Color(0xFF2A1F0A).copy(alpha = 0.5f)
+                    )
                 }
             }
         } else {
@@ -185,8 +205,9 @@ fun ViewMoviesScreen() {
 fun MovieCard(movie: Movie, onBookClick: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth().height(320.dp),
-        shape = RoundedCornerShape(12.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        shape = RoundedCornerShape(4.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFF8F3E6))
     ) {
         Column {
             AsyncImage(
@@ -195,33 +216,61 @@ fun MovieCard(movie: Movie, onBookClick: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(170.dp)
-                    .clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)),
+                    .clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp)),
                 contentScale = ContentScale.Crop
             )
             Column(modifier = Modifier.padding(10.dp)) {
-                Text(text = movie.title, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                Text(text = "${movie.genre} • ${movie.duration}min", fontSize = 11.sp, color = Color.Gray)
+                Text(
+                    text = movie.title,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily.Serif,
+                    color = Color(0xFF2A1F0A),
+                    maxLines = 1
+                )
+                Text(
+                    text = "${movie.genre} • ${movie.duration}min",
+                    fontSize = 11.sp,
+                    fontFamily = FontFamily.Serif,
+                    fontStyle = FontStyle.Italic,
+                    color = Color(0xFF2A1F0A).copy(alpha = 0.5f)
+                )
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(text = "⭐ ${movie.rating}", fontSize = 11.sp, color = Color(0xFFFFD700))
+                    Text(text = "⭐ ${movie.rating}", fontSize = 11.sp, color = Color(0xFF8B6914))
                     Spacer(Modifier.width(6.dp))
                     Text(
                         text = "🎟 ${movie.totalBookedTickets} booked",
                         fontSize = 11.sp,
-                        color = Color(0xFFe94560),
+                        fontFamily = FontFamily.Serif,
+                        color = Color(0xFF8B6914),
                         fontWeight = FontWeight.SemiBold
                     )
                 }
-                Text(text = "Rs. ${movie.price}/ticket", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFe94560))
+                Text(
+                    text = "Rs. ${movie.price}/ticket",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    fontFamily = FontFamily.Serif,
+                    color = Color(0xFF2A1F0A)
+                )
                 Spacer(Modifier.height(6.dp))
                 Button(
                     onClick = onBookClick,
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFe94560)),
-                    shape = RoundedCornerShape(8.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF2A1F0A),
+                        disabledContainerColor = Color(0xFF2A1F0A).copy(alpha = 0.3f)
+                    ),
+                    shape = RoundedCornerShape(4.dp),
                     contentPadding = PaddingValues(vertical = 6.dp),
                     enabled = movie.availableSeats > 0
                 ) {
-                    Text(if (movie.availableSeats > 0) "Book Now" else "Sold Out", fontSize = 12.sp)
+                    Text(
+                        if (movie.availableSeats > 0) "Book Now" else "Sold Out",
+                        fontSize = 12.sp,
+                        fontFamily = FontFamily.Serif,
+                        color = Color(0xFFF0EAD8)
+                    )
                 }
             }
         }
@@ -234,10 +283,22 @@ fun BookingDialog(movie: Movie, onDismiss: () -> Unit, onConfirm: (Int) -> Unit)
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Book: ${movie.title}", fontWeight = FontWeight.Bold) },
+        containerColor = Color(0xFFF8F3E6),
+        title = {
+            Text(
+                "Book: ${movie.title}",
+                fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Serif,
+                color = Color(0xFF2A1F0A)
+            )
+        },
         text = {
             Column {
-                Text("Select number of tickets:")
+                Text(
+                    "Select number of tickets:",
+                    fontFamily = FontFamily.Serif,
+                    color = Color(0xFF2A1F0A)
+                )
                 Spacer(Modifier.height(16.dp))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -245,28 +306,60 @@ fun BookingDialog(movie: Movie, onDismiss: () -> Unit, onConfirm: (Int) -> Unit)
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     IconButton(onClick = { if (numberOfTickets > 1) numberOfTickets-- }) {
-                        Icon(Icons.Default.KeyboardArrowDown, "Decrease")
+                        Icon(Icons.Default.KeyboardArrowDown, "Decrease", tint = Color(0xFF2A1F0A))
                     }
-                    Text(text = numberOfTickets.toString(), fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 24.dp))
+                    Text(
+                        text = numberOfTickets.toString(),
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FontFamily.Serif,
+                        color = Color(0xFF2A1F0A),
+                        modifier = Modifier.padding(horizontal = 24.dp)
+                    )
                     IconButton(onClick = { if (numberOfTickets < movie.availableSeats && numberOfTickets < 10) numberOfTickets++ }) {
-                        Icon(Icons.Default.KeyboardArrowUp, "Increase")
+                        Icon(Icons.Default.KeyboardArrowUp, "Increase", tint = Color(0xFF2A1F0A))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
-                Text(text = "Total: Rs. ${movie.price * numberOfTickets}", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFFe94560))
+                Text(
+                    text = "Total: Rs. ${movie.price * numberOfTickets}",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily.Serif,
+                    color = Color(0xFF8B6914)
+                )
                 if (movie.showTimes.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
-                    Text(text = "Show Time: ${movie.showTimes.firstOrNull() ?: "TBA"}", fontSize = 14.sp, color = Color.Gray)
+                    Text(
+                        text = "Show Time: ${movie.showTimes.firstOrNull() ?: "TBA"}",
+                        fontSize = 14.sp,
+                        fontFamily = FontFamily.Serif,
+                        fontStyle = FontStyle.Italic,
+                        color = Color(0xFF2A1F0A).copy(alpha = 0.6f)
+                    )
                 }
                 Spacer(Modifier.height(4.dp))
-                Text(text = "Seats available: ${movie.availableSeats}", fontSize = 12.sp, color = Color.Gray)
+                Text(
+                    text = "Seats available: ${movie.availableSeats}",
+                    fontSize = 12.sp,
+                    fontFamily = FontFamily.Serif,
+                    color = Color(0xFF2A1F0A).copy(alpha = 0.5f)
+                )
             }
         },
         confirmButton = {
-            Button(onClick = { onConfirm(numberOfTickets) }, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFe94560))) {
-                Text("Confirm Booking")
+            Button(
+                onClick = { onConfirm(numberOfTickets) },
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A1F0A)),
+                shape = RoundedCornerShape(4.dp)
+            ) {
+                Text("Confirm Booking", fontFamily = FontFamily.Serif, color = Color(0xFFF0EAD8))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel", fontFamily = FontFamily.Serif, color = Color(0xFF8B6914))
+            }
+        }
     )
 }
