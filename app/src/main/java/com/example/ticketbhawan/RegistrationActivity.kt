@@ -375,7 +375,7 @@ fun RegistrationBody() {
         }
     }
 }
-
+//test
 @Preview(showBackground = true)
 @Composable
 fun PreviewRegistration() {
