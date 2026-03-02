@@ -7,3 +7,4 @@ interface UserRepo {
     suspend fun getUser(email: String): Result<User>
     suspend fun updateUser(user: User): Result<Boolean>
 }
+//test
