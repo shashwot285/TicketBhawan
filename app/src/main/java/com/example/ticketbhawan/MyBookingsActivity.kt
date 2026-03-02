@@ -173,7 +173,7 @@ fun MyBookingsScreen() {
 fun BookingCard(booking: Ticket, onCancelClick: () -> Unit) {
     val dateFormat = SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault())
     val bookingDateStr = dateFormat.format(Date(booking.bookingDate))
-
+//test
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(4.dp),
